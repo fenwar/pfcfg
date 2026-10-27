@@ -1,0 +1,27 @@
+[Desktop Entry]
+Version=1.0
+Terminal=false
+Type=Application
+Name=Outlook (Chrome PWA)
+MimeType=x-scheme-handler/mailto;x-scheme-handler/google-chrome;
+#Exec=/opt/microsoft/msedge/microsoft-edge --profile-directory=Default --app-id=eoficlgicibekocmfdomjbfnjmehnhcd --app-url=https://outlook.cloud.microsoft/mail/ %U
+#Exec=/opt/microsoft/msedge/microsoft-edge --profile-directory=Default --ozone-platform=x11 --app=https://outlook.cloud.microsoft/mail %U
+#Exec=/opt/google/chrome/google-chrome --profile-directory=Default --app-id=eoficlgicibekocmfdomjbfnjmehnhcd %U
+#Exec=env GDK_BACKEND=x11 /opt/google/chrome/google-chrome --enable-features=UseOzonePlatform --ozone-platform=x11 --profile-directory=Default --app-id=eoficlgicibekocmfdomjbfnjmehnhcd %U
+Exec=env GDK_BACKEND=x11 /opt/google/chrome/google-chrome --enable-features=UseOzonePlatform --ozone-platform=x11 --profile-directory=Default --app=https://outlook.cloud.microsoft/mail %U
+#Icon=msedge-eoficlgicibekocmfdomjbfnjmehnhcd-Default
+Icon=Outlook
+StartupWMClass=crx_eoficlgicibekocmfdomjbfnjmehnhcd
+Actions=New-event;New-message;Open-calendar
+
+[Desktop Action New-event]
+Name=New event
+Exec=/opt/google/chrome/google-chrome --profile-directory=Default --app-id=eoficlgicibekocmfdomjbfnjmehnhcd --app-launch-url-for-shortcuts-menu-item=https://outlook.cloud.microsoft/calendar/deeplink/compose
+
+[Desktop Action New-message]
+Name=New message
+Exec=/opt/google/chrome/google-chrome --profile-directory=Default --app-id=eoficlgicibekocmfdomjbfnjmehnhcd --app-launch-url-for-shortcuts-menu-item=https://outlook.cloud.microsoft/mail/deeplink/compose
+
+[Desktop Action Open-calendar]
+Name=Open calendar
+Exec=/opt/google/chrome/google-chrome --profile-directory=Default --app-id=eoficlgicibekocmfdomjbfnjmehnhcd --app-launch-url-for-shortcuts-menu-item=https://outlook.cloud.microsoft/calendar
